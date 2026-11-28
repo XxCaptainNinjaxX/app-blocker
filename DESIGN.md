@@ -88,6 +88,17 @@ is an **avatar + username + settings gear**, which opens the settings tab.
 - A **"Search"** pill button expands, with an outline animation, into a panel.
   The panel holds a search field and a **checkbox list** of apps to add to the
   group.
+- The list shows **apps, not processes**. Each row is one app under its
+  friendly name; its sub-processes are bundled in and hidden.
+- **Order:** apps running right now come first, then every installed app in
+  alphabetical order.
+- **Icons:** every app shows its real icon everywhere it appears: the search
+  list, the group card and edit mode.
+- **Protected apps** (e.g. File Explorer) are listed but greyed out. Trying to
+  add one triggers a rejection:
+  - the row does a quick horizontal shake ("jitter");
+  - its text turns red, then slowly fades back to normal;
+  - a popup says "App unable to block, try a different one".
 
 ### 3.5 Overlay: block active
 
@@ -154,6 +165,8 @@ Data refreshes about every **0.5 s**.
 | Release plan                   | Ship Study Block alone as v1 (M7), then add Task Manager                 |
 | App vs. process                | One app = main process + all its sub-processes, under one friendly name. Study Block shows only the name (sub-processes hidden but blocked). Task Manager shows the name and can expand to list every sub-process |
 | Settings                       | Refresh rate, color theme, sound on/off. Groups are edited on their cards, not in settings |
+| Adding apps that aren't running | The add list shows running apps first, then all installed apps A–Z, each with its icon |
+| Protected apps                 | Never removed from the data. Every app/process carries a "protected" flag set from the one protected list. Task Manager greys them out and disables kill; Study Block greys them out and plays the rejection animation if you try to add one |
 
 ### Still open (asked at the start of the milestone that needs it)
 
@@ -161,7 +174,7 @@ Data refreshes about every **0.5 s**.
 | ------------------------------------------------------------------------ | --------- |
 | How to detect which sub-processes belong to an app (same name, parent process, install folder) | M2 |
 | Are Study Block groups and Task Manager custom groups the same list?     | M3        |
-| How to add an app that isn't running right now                           | M3        |
+| How to find installed apps and their icons on Windows                    | M3        |
 | Empty, first-launch and error states (e.g. kill denied for an admin app), tray behaviour | M4–M6 |
 | Extra settings: launch on startup, close to tray, edit the "good job" name list | M11 |
 

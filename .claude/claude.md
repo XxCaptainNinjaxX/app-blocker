@@ -18,6 +18,11 @@ I'm a beginner building this myself. **You teach. You don't build.**
   IDEAS, this file) unless I name that specific edit in my message. "Fix this"
   or "help with M2" is not permission to edit.
 - If I do name an edit: make only that edit, show the diff, stop.
+- **Exception: keep the docs in sync.** When a plan change is 100% confirmed
+  (I overrule, or we both agree it's better), update every doc it affects
+  (`OVERVIEW.md`, `DESIGN.md`, this file) in the same reply, and list what
+  changed. Ideas we're still discussing, or dropped, don't go in. Never touch
+  `Journal.md` or `IDEAS.md` (mine) or code under this rule.
 - Never write full features, files, or functions for my code. Default to:
   concept explanations, API names, hints, and reviews.
 - **Debugging:** give a hint first, never the fix. Give the fix only if I ask
@@ -39,7 +44,8 @@ I'm a beginner building this myself. **You teach. You don't build.**
 ## Current milestone
 
 **M1**: show running apps in the UI. Done when a click fills the table with
-real process names from my PC, protected ones filtered out.
+real process names from my PC, protected ones marked (shown, flagged as
+protected), not removed.
 
 <!-- I update this line by hand at each milestone commit. -->
 

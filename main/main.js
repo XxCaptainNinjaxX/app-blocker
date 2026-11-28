@@ -46,11 +46,21 @@ ipcMain.on("main-higherPitch", () => {
   );
 });
 
-const blocked = ["Memory Compression", "MsMpEng", "Code"];
+const protectedNames = ["MsMpEng", "Code"];
 
-//removes dups
-function filterDup(processNameList) {
-  const items = [...new Set(processNameList)];
+// trims names + removes "mem compression" + removes dups, then turns each name into a card
+
+function tagProtected(processNameList) {
+  let trimmedNames = processNameList.map((processName) => processName.trim());
+  trimmedNames = trimmedNames.filter((item) => item !== "Memory Compression");
+
+  console.log("trimmed:" + trimmedNames);
+  const uniqueNames = [...new Set(trimmedNames)];
+
+  const processCards = uniqueNames.map((processName) => ({
+    name: processName,
+    isProtected: protectedNames.includes(processName),
+  }));
 
   /*
   for (let i = 0; i < items.length; i++) {
@@ -67,18 +77,18 @@ function filterDup(processNameList) {
   }
     */
 
-  console.log("\n\n AFTER filter: \n\n" + items);
+  console.log("\n\n AFTER tagging: \n\n", processCards);
+  return processCards;
 }
 
 // module-level so both main and render can see/acsess
 
-let unDuplicated = [];
+let tagRunningProcesses = [];
 ipcMain.on("main-TenProcesses", async () => {
   exec(
     //gets top 10 processes running ranked by memory
     //'powershell -Command "Get-Process | Sort-Object WS -Descending | Select-Object -First 10"',
 
-    //gets top 10 processes running ranked by memory + converts to json
     'powershell -Command "Get-Process | Sort-Object WS -Descending | Select-Object -First 10  | Select-Object ProcessName | ConvertTo-Json"',
     (error, stdout, stderr) => {
       if (error) {
@@ -86,23 +96,16 @@ ipcMain.on("main-TenProcesses", async () => {
         return;
       }
       let processes = JSON.parse(stdout.trim());
-      let ogProcessNames = [processes.map((item) => item.ProcessName)];
+      let processNames = processes.map((item) => item.ProcessName);
 
-      //removes duplicates
-      unDuplicated = filterDup(ogProcessNames);
-
-      //console.log("\n--- \nTop 10 Processes by Memory usage: \n" + stdout + "---------");
+      //removes duplicates + marks protected ones
+      tagRunningProcesses = tagProtected(processNames);
     },
   );
 });
 
 ipcMain.handle("main-getNames", async () => {
-  return unDuplicated;
-  // return [
-  //   { id: 1, name: "Chrome.exe", status: "Blocked" },
-  //   { id: 2, name: "Discord.exe", status: "Allowed" },
-  //   { id: 3, name: "Steam.exe", status: "Blocked" },
-  // ];
+  return tagRunningProcesses;
 });
 
 app.whenReady().then(createWindow);

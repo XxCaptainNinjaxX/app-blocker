@@ -58,7 +58,9 @@ Windows has no real "block" switch, so the app is really an app closer:
 
 **Safety:** test only on an empty Notepad. Hard-coded never-kill list:
 `explorer.exe`, `svchost.exe`, `csrss.exe`, `winlogon.exe`, and the app itself.
-Those show greyed out in Task Manager. Every Task Manager kill asks
+Protected apps stay in the data, flagged, and show greyed out in both modes
+(Study Block plays a "can't block" shake if you try to add one). Kill code
+re-checks the list itself right before killing. Every Task Manager kill asks
 "Are you sure?" first.
 
 ---
@@ -76,6 +78,8 @@ Those show greyed out in Task Manager. Every Task Manager kill asks
 | Release plan                     | Ship Study Block alone as v1 (M7), then add Task Manager      |
 | App vs. process                  | One app = main process + sub-processes, shown as one name     |
 | Settings                         | Refresh rate, color theme, sound on/off (+ ideas below)       |
+| Adding apps to a group           | Running apps first, then all installed apps A–Z, with icons   |
+| Protected apps                   | Kept in the data with a protected flag; greyed out everywhere |
 
 **Open: ask me before starting the milestone that needs it.**
 
@@ -83,7 +87,7 @@ Those show greyed out in Task Manager. Every Task Manager kill asks
 | --------------------------------------------------------------------- | --------- |
 | How to detect an app's sub-processes (name, parent process, folder)   | M2        |
 | Are Study Block groups and Task Manager custom groups the same list?  | M3        |
-| How to add an app that isn't running right now                       | M3        |
+| How to find installed apps and their icons on Windows                | M3        |
 | Other settings: launch on startup, close-to-tray, edit "good job" names | M11     |
 
 ---
@@ -116,7 +120,7 @@ matter for a learning project.
 | #     | Milestone                                                                     | Learns                                                     |
 | ----- | ----------------------------------------------------------------------------- | ---------------------------------------------------------- |
 | M0 ✅ | Repo + empty Electron window                                                  | Setup, git/GitHub, Electron entry point                    |
-| M1    | Show running apps in the UI (real names, protected ones filtered out)         | `child_process`, async output, IPC two-way                 |
+| M1    | Show running apps in the UI (real names, protected ones marked)               | `child_process`, async output, IPC two-way                 |
 | M2    | Process model: bundle sub-processes into apps, never-kill list, kill Notepad  | Data shaping, `taskkill`, safety rules                     |
 | M3    | Groups: create, rename, add/remove apps, save to JSON                         | Data modelling, `fs`, `app.getPath`                        |
 | M4    | Study Block grid of group cards + play → kill loop for that group             | Building DOM from data, IPC renderer → main, `setInterval` |
