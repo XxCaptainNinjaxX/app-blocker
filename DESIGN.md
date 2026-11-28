@@ -139,55 +139,53 @@ Data refreshes about every **0.5 s**.
 
 ---
 
-## 5. Open questions (design decisions not made yet)
+## 5. Decisions
 
-1. **Card timer meaning:** is `3:00:01` the configured duration, or a live
-   countdown? Where exactly is the duration set?
-2. **Multiple active groups:** can two groups be active at once? What happens
-   if the same app is in two groups?
-3. **Overlay reach:** does the overlay cover only the app's own window, or the
-   whole screen above other apps? Real blur of other apps' content isn't
-   possible with plain CSS.
-4. **Adding apps that aren't running:** search lists running processes. How
-   does the user add an app that is closed right now, e.g. Discord?
-5. **Display names vs process names:** "Steam" is really several processes,
-   e.g. `steam.exe` and `steamwebhelper.exe`. The app needs a mapping from the
-   friendly name to the executables.
-6. **Shared groups:** are Study Block groups and Task Manager custom groups the
-   same objects? The current recommendation is yes: one shared group model.
-7. **Kill confirmation:** should Task Manager ask "Are you sure?" before a kill,
-   since it can lose unsaved work?
-8. **Blocked app relaunched mid-session:** does the user get feedback, such as
-   a toast saying "Discord closed — you're in a study block"?
-9. **Settings contents:** what goes there beyond the theme? Possible items: a
-   sound on/off toggle, the name list, refresh rate.
-10. **Refresh rate:** spawning PowerShell every 0.5 s may be too heavy, and
-    per-process disk and network stats aren't available from `Get-Process`.
-    Is 1–2 s with CPU and memory only acceptable for v1? (Needs verification.)
-11. **States still to design:** empty (no groups yet), first launch, errors
-    (e.g. a kill is denied because an app runs as admin), and the tray icon
-    behaviour.
+### Decided (2026-11-28)
+
+| Question                       | Decision                                                                 |
+| ------------------------------ | ------------------------------------------------------------------------ |
+| Time on a group card           | The group's configured study duration. The live countdown is in the overlay |
+| Multiple active groups         | No. One block at a time                                                  |
+| Overlay reach                  | Covers the app's own window only and blocks clicks. Exit early only via "End study session early" |
+| Task Manager kill confirmation | Always ask "Are you sure?"                                               |
+| Kill feedback during a block   | Small notice each time a blocked app is closed                           |
+| Task Manager refresh           | 0.5 s with CPU + memory + disk + network. Performance risk accepted; revisit at M9 |
+| Release plan                   | Ship Study Block alone as v1 (M7), then add Task Manager                 |
+| App vs. process                | One app = main process + all its sub-processes, under one friendly name. Study Block shows only the name (sub-processes hidden but blocked). Task Manager shows the name and can expand to list every sub-process |
+| Settings                       | Refresh rate, color theme, sound on/off. Groups are edited on their cards, not in settings |
+
+### Still open (asked at the start of the milestone that needs it)
+
+| Question                                                                 | Needed by |
+| ------------------------------------------------------------------------ | --------- |
+| How to detect which sub-processes belong to an app (same name, parent process, install folder) | M2 |
+| Are Study Block groups and Task Manager custom groups the same list?     | M3        |
+| How to add an app that isn't running right now                           | M3        |
+| Empty, first-launch and error states (e.g. kill denied for an admin app), tray behaviour | M4–M6 |
+| Extra settings: launch on startup, close to tray, edit the "good job" name list | M11 |
 
 ---
 
-## 6. Draft milestones
+## 6. Milestones
 
 The plan ships Study Block first, as the original goal, then adds Task Manager.
 Estimates are in working sessions of about 4 h each.
 
 | #   | Milestone                                                                          | Est. sessions |
 | --- | ---------------------------------------------------------------------------------- | ------------- |
+| M0  | Repo + empty Electron window (done)                                                | —             |
 | M1  | Show running apps in the UI (in progress)                                          | 1             |
-| M2  | Process model: merge duplicate instances, never-kill/greyed list, kill Notepad     | 2–3           |
+| M2  | Process model: bundle sub-processes into apps, never-kill/greyed list, kill Notepad | 2–3          |
 | M3  | Groups: create, rename, add/remove apps, save to JSON                              | 3–4           |
-| M4  | Study Block grid + start a group → kill loop                                       | 2–3           |
-| M5  | Timer (end timestamp) + "active" overlay + end early                               | 2–3           |
-| M6  | "Finished" overlay + sound; session survives restart; tray                         | 2–3           |
-| M7  | **v1 release:** home screen (Study Block only), `.exe`, README, GitHub release     | 2             |
+| M4  | Study Block grid of group cards + play → kill loop for that group                  | 2–3           |
+| M5  | Timer (end timestamp) + "active" overlay + end early + kill notices                | 2–3           |
+| M6  | "Finished" overlay + sound + random name; block survives restart; tray             | 2–3           |
+| M7  | **v1 release:** Study Block only, `.exe`, README, GitHub release, go public        | 2             |
 | M8  | Home screen with both modes + navigation                                           | 1–2           |
-| M9  | Task Manager "All processes": live CPU/mem table, refresh loop, right-click kill   | 3–4           |
-| M10 | Featured + custom grouping tabs                                                    | 3–4           |
-| M11 | Polish: edit jitter, search expand animation, color themes, settings               | 3–5           |
+| M9  | Task Manager "All processes": live table, 0.5 s refresh, right-click kill + confirm | 3–4          |
+| M10 | Featured + custom grouping tabs, expandable sub-processes                          | 3–4           |
+| M11 | Settings (refresh rate, theme, sound) + polish (edit jitter, search animation)     | 3–5           |
 | —   | Later: TypeScript conversion, accounts, tracking, suggestions, notifications       | —             |
 
 **Total:** about 25–35 sessions. About 12–16 of those come before the v1
