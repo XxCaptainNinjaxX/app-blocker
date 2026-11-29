@@ -94,8 +94,9 @@ is an **avatar + username + settings gear**, which opens the settings tab.
   alphabetical order.
 - **Icons:** every app shows its real icon everywhere it appears: the search
   list, the group card and edit mode.
-- **Protected apps** (e.g. File Explorer) are listed but greyed out. Trying to
-  add one triggers a rejection:
+- **Protected apps** (e.g. File Explorer) look exactly like every other app,
+  with no grey-out. Clicking to add one does **not** add it to the group, and
+  triggers a rejection instead:
   - the row does a quick horizontal shake ("jitter");
   - its text turns red, then slowly fades back to normal;
   - a popup says "App unable to block, try a different one".
@@ -133,8 +134,9 @@ Data refreshes about every **0.5 s**.
   - The ≡ button opens a **"Custom grouping"** panel listing the groups, with
     "add group".
   - **"Other" is mandatory** and can't be deleted.
-- **Protected processes** such as Windows Defender are shown **greyed out**
-  and can't be killed.
+- **Protected processes** such as Windows Defender look like normal rows. When
+  you right-click one, the **Kill** option in the menu is **greyed out** and
+  can't be clicked.
 - **Right-click** on a process or group opens a context menu with **Kill**.
 - **Color themes** can be chosen in settings.
 
@@ -143,7 +145,8 @@ Data refreshes about every **0.5 s**.
 ## 4. Main feature list
 
 1. Kill a specific running process (Task Manager 2.0). The process list can be
-   grouped and filtered, and protected processes are greyed out.
+   grouped and filtered. For protected processes, Kill is greyed out in the
+   right-click menu.
 2. Select specific apps and block them for X time (Study Block).
 3. Color themes.
 4. Later: accounts, usage tracking, suggestions, OS notifications.
@@ -166,7 +169,7 @@ Data refreshes about every **0.5 s**.
 | App vs. process                | One app = main process + all its sub-processes, under one friendly name. Study Block shows only the name (sub-processes hidden but blocked). Task Manager shows the name and can expand to list every sub-process |
 | Settings                       | Refresh rate, color theme, sound on/off. Groups are edited on their cards, not in settings |
 | Adding apps that aren't running | The add list shows running apps first, then all installed apps A–Z, each with its icon |
-| Protected apps                 | Never removed from the data. Every app/process carries a "protected" flag set from the one protected list. Task Manager greys them out and disables kill; Study Block greys them out and plays the rejection animation if you try to add one |
+| Protected apps                 | Never removed from the data. Every app/process carries a "protected" flag set from the one protected list. Rows look normal in both modes. Task Manager: Kill is greyed out in the right-click menu. Study Block: clicking to add one doesn't add it and plays the rejection animation |
 
 ### Still open (asked at the start of the milestone that needs it)
 
@@ -189,7 +192,7 @@ Estimates are in working sessions of about 4 h each.
 | --- | ---------------------------------------------------------------------------------- | ------------- |
 | M0  | Repo + empty Electron window (done)                                                | —             |
 | M1  | Show running apps in the UI (in progress)                                          | 1             |
-| M2  | Process model: bundle sub-processes into apps, never-kill/greyed list, kill Notepad | 2–3          |
+| M2  | Process model: bundle sub-processes into apps, never-kill list, kill Notepad | 2–3          |
 | M3  | Groups: create, rename, add/remove apps, save to JSON                              | 3–4           |
 | M4  | Study Block grid of group cards + play → kill loop for that group                  | 2–3           |
 | M5  | Timer (end timestamp) + "active" overlay + end early + kill notices                | 2–3           |

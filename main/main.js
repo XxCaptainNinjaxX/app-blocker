@@ -46,36 +46,21 @@ ipcMain.on("main-higherPitch", () => {
   );
 });
 
-const protectedNames = ["MsMpEng", "Code"];
+const protectedNames = ["MsMpEng", "Code", "claude", "StartMenuExperienceHost"];
 
 // trims names + removes "mem compression" + removes dups, then turns each name into a card
 
 function tagProtected(processNameList) {
+  console.log(processNameList);
   let trimmedNames = processNameList.map((processName) => processName.trim());
   trimmedNames = trimmedNames.filter((item) => item !== "Memory Compression");
 
-  console.log("trimmed:" + trimmedNames);
   const uniqueNames = [...new Set(trimmedNames)];
 
   const processCards = uniqueNames.map((processName) => ({
     name: processName,
     isProtected: protectedNames.includes(processName),
   }));
-
-  /*
-  for (let i = 0; i < items.length; i++) {
-    items[i] = items[i].trim();
-    console.log("item: " + items[i]);
-
-    for (let y = 0; y < blocked.length; y++) {
-      console.log("blocked: " + blocked[y]);
-      if (items[i] === blocked[y]) {
-        const index = items.indexOf(items[i]);
-        items.splice(index);
-      }
-    }
-  }
-    */
 
   console.log("\n\n AFTER tagging: \n\n", processCards);
   return processCards;
@@ -89,7 +74,7 @@ ipcMain.on("main-TenProcesses", async () => {
     //gets top 10 processes running ranked by memory
     //'powershell -Command "Get-Process | Sort-Object WS -Descending | Select-Object -First 10"',
 
-    'powershell -Command "Get-Process | Sort-Object WS -Descending | Select-Object -First 10  | Select-Object ProcessName | ConvertTo-Json"',
+    'powershell -Command "Get-Process | Sort-Object WS -Descending | Select-Object -First 30  | Select-Object ProcessName | ConvertTo-Json"',
     (error, stdout, stderr) => {
       if (error) {
         console.log("Error: " + error);

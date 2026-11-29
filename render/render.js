@@ -73,26 +73,32 @@ async function renderTable() {
   tableBody.innerHTML = " ";
 
   //loop and create each cell
-  // rowData is an array of process-name strings, already sorted by memory,
-  // so index + 1 is the rank (1 = most memory)
-  rowData.forEach((processName, index) => {
-    const rank = index + 1;
+
+  for (let item of rowData) {
     const row = tableBody.insertRow();
 
     const nameCell = row.insertCell(0);
-    const statusCell = row.insertCell(1);
+    const protectedCell = row.insertCell(1);
     const actionCell = row.insertCell(2);
 
     //populating table
-    nameCell.textContent = `${rank}. ${processName}`;
-    statusCell.textContent = "";
+    nameCell.textContent = `${item.name}`;
+    protectedCell.textContent = item.isProtected;
 
     // interactive elements
     const btn = document.createElement("button");
     btn.textContent = "Toggle";
-    btn.onclick = () => {
-      alert(`Clicked ${rank}. ${processName}`);
-    };
+    if (item.isProtected === true) {
+      btn.onclick = () => {
+        alert(`${item.name} is PROtected`);
+        row.classList.toggle("jitter");
+      };
+    } else {
+      btn.onclick = () => {
+        alert(`${item.name} is UNprotected`);
+      };
+    }
+
     actionCell.appendChild(btn);
-  });
+  }
 }

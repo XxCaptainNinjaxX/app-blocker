@@ -58,8 +58,9 @@ Windows has no real "block" switch, so the app is really an app closer:
 
 **Safety:** test only on an empty Notepad. Hard-coded never-kill list:
 `explorer.exe`, `svchost.exe`, `csrss.exe`, `winlogon.exe`, and the app itself.
-Protected apps stay in the data, flagged, and show greyed out in both modes
-(Study Block plays a "can't block" shake if you try to add one). Kill code
+Protected apps stay in the data, flagged, and look like normal rows. Task
+Manager greys out **Kill** in their right-click menu; Study Block refuses to
+add them to a group and plays a "can't block" shake. Kill code
 re-checks the list itself right before killing. Every Task Manager kill asks
 "Are you sure?" first.
 
@@ -79,7 +80,7 @@ re-checks the list itself right before killing. Every Task Manager kill asks
 | App vs. process                  | One app = main process + sub-processes, shown as one name     |
 | Settings                         | Refresh rate, color theme, sound on/off (+ ideas below)       |
 | Adding apps to a group           | Running apps first, then all installed apps A–Z, with icons   |
-| Protected apps                   | Kept in the data with a protected flag; greyed out everywhere |
+| Protected apps                   | Flagged, look normal; Kill greyed in right-click menu (TM); add refused + shake (SB) |
 
 **Open: ask me before starting the milestone that needs it.**
 
